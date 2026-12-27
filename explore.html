@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab · NLP Explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@700&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body><div class="window"><div class="winbar"><i></i><i></i><i></i><span>nlp-explorer</span></div><main class="frame"><nav><a class="logo" href="index.html">▚ NLP Explorer</a><a href="quiz.html">Take the quiz</a></nav><div class="tabs" id="tabs"></div>
+<div class="panel"><h2 id="title"></h2><p id="about"></p><div class="cols"><div class="left">
+<h3>1. Try an example</h3><div id="examples"></div><p><label for="in">or type your own</label></p><textarea id="in"></textarea>
+<p id="attnbox" hidden><label>Type <select id="atype"><option value="self">Self-attention</option><option value="masked">Masked self-attention</option><option value="cross">Cross-attention</option></select></label> <label>Head <select id="head"></select></label></p>
+<p id="tempbox" hidden><label for="temp">Temperature <span id="tv">1</span></label> <input id="temp" type="range" min="0.2" max="2" step="0.1" value="1"></p>
+<p><button id="run">Run »</button></p>
+<h3>2. Result</h3><div id="out" class="scroll" aria-live="polite"></div><p id="limit"></p>
+<div id="calcbox"><h3>3. Calculate it by hand</h3><pre id="calc"></pre></div>
+<details open><summary>Python code (equivalent)</summary><pre id="py"></pre></details>
+<details><summary>JavaScript that runs in this page</summary><pre id="code"></pre></details></div>
+<aside><h3>Architecture</h3><button class="alt" id="play">▶ Animate steps</button><div id="arch"></div></aside></div></div></main></div>
+<script src="diagrams.js"></script><script src="app.js"></script><script src="extra.js"></script><script src="calc.js"></script><script src="ui.js"></script></body></html>
