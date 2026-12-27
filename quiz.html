@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quiz · NLP Explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Pixelify+Sans:wght@700&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body><div class="window"><div class="winbar"><i></i><i></i><i></i><span>nlp-explorer</span></div><main class="frame">
+<nav><a class="logo" href="index.html">▚ NLP Explorer</a><a href="explore.html">Back to the lab</a></nav>
+<h2>Quiz</h2><div id="q"></div><p><button id="check">Check answers</button> <button class="alt" onclick="location.reload()">Restart</button></p><h3 id="score" aria-live="polite"></h3>
+</main></div><script>
+const Q=[ // question, correct, wrong, wrong
+['What does bag of words ignore?','Word order','Word counts','Vocabulary'],
+['Which word gets a higher TF-IDF weight, other things equal?','A rare one','One in every sentence','Always the first one'],
+['What does Word2Vec give each word?','A vector','Only a count','A sentence'],
+['What does a model receive after tokenizing?','Token IDs','Pictures of letters','Audio'],
+['What do the attention weights in one row add up to?','1','0','The word count'],
+['What can an encoder token attend to?','Words on both sides','Only earlier words','Only itself'],
+['What does a decoder predict?','The next token','The previous token','The sentence count'],
+['What links the decoder to the encoder?','Cross-attention','TF-IDF','A word count'],
+['What does a higher temperature do?','Flattens the probabilities','Adds more layers','Removes tokens'],
+['Which paper introduced the Transformer?','Attention Is All You Need','Deep Residual Learning','ImageNet Classification']];
+const box=document.getElementById('q');
+Q.forEach(([q,...o],i)=>{
+  const opts=[...o].sort(()=>Math.random()-.5);
+  box.insertAdjacentHTML('beforeend',`<fieldset class="card"><legend>${i+1}. ${q}</legend>${opts.map(x=>`<label><input type="radio" name="q${i}" value="${x}"> ${x}</label><br>`).join('')}<b id="r${i}"></b></fieldset>`);
+});
+document.getElementById('check').onclick=()=>{
+  let n=0;
+  Q.forEach(([,right],i)=>{
+    const ok=document.querySelector(`[name=q${i}]:checked`)?.value===right;
+    if(ok) n++;
+    document.getElementById('r'+i).textContent=ok?'Correct':'Answer: '+right;
+  });
+  document.getElementById('score').textContent=`Score: ${n} / ${Q.length}`;
+};
+</script></body></html>
